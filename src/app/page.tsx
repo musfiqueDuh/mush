@@ -1,65 +1,401 @@
-import Image from "next/image";
+import { KeywordStack } from "@/components/keyword-stack";
+import { PortfolioShell } from "@/components/portfolio-shell";
+import { ProfileScene } from "@/components/profile-scene";
+import { Section } from "@/components/section";
+
+const navItems = [
+  { href: "#identity", label: "Identity" },
+  { href: "#works", label: "Works" },
+  { href: "#profile", label: "Profile" },
+  { href: "#studies", label: "Studies" },
+  { href: "#links", label: "Links" },
+];
+
+const heroBadges = ["Past Works", "Reviews", "Contributions", "Projects"];
+
+const keywords = [
+  "Visual Designing",
+  "Tech Consulting",
+  "Digital Experience",
+  "Video & Motion Designer",
+  "Software Development & Designing",
+];
+
+const featuredWorks = [
+  {
+    title: "Shopify Experience",
+    tags: ["UX", "Frontend", "Ecommerce"],
+    note: "Store architecture, polish, theme logic, and performance-aware interface decisions.",
+  },
+  {
+    title: "Buno Brand Designing",
+    tags: ["Branding", "System", "Visual"],
+    note: "Identity direction, visual language, and assets that support a recognizable brand presence.",
+  },
+  {
+    title: "Vivien Lifestyle",
+    tags: ["Renovation", "Workflow", "Automation"],
+    note: "Renovation thinking blended with workflow automation to improve day-to-day business flow.",
+  },
+];
+
+const socialLinks = [
+  "LinkedIn",
+  "Facebook",
+  "Instagram",
+  "Snapchat",
+  "Pinterest",
+  "Behance",
+  "Dribbble",
+  "GitHub",
+  "IndieHackers",
+  "Reddit",
+];
+
+const knownFor = [
+  "Visual Designing",
+  "Tech Consulting",
+  "Digital Experience",
+  "Video & Motion Designer",
+  "Software Development & Designing",
+];
+
+const interests = [
+  "Cooking",
+  "Homechef",
+  "Food & Culture",
+  "Gaming",
+  "Discussion & Research",
+  "Analysis",
+  "Robotics",
+  "Technical Consultations",
+  "IoT Systems",
+  "Embedded Systems",
+];
+
+const references = [
+  "Past works and collaborations can be grouped into visual identity, digital product execution, and motion-focused storytelling.",
+  "Reviews and contributions can become proof blocks with quotes, metrics, or recognizable brand marks.",
+];
+
+const experienceCards = [
+  "Software engineering with a strong design lens",
+  "Digital experience planning and interface systems",
+  "Motion-oriented storytelling for products and brands",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <PortfolioShell>
+      <main className="flex flex-1 flex-col text-foreground">
+        <nav className="fixed left-4 top-1/2 z-50 hidden -translate-y-1/2 lg:block">
+          <div className="flex flex-col gap-3 border border-border bg-surface px-3 py-4 backdrop-blur">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="writing-mode-vertical rotate-180 border border-transparent px-2 py-3 text-[11px] uppercase tracking-[0.24em] text-muted transition-colors hover:border-border hover:text-foreground"
+                style={{ writingMode: "vertical-rl" }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <section
+          id="identity"
+          className="relative min-h-[100svh] overflow-hidden border-b border-border"
+        >
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,18,18,0.1),rgba(18,18,18,0.76)),linear-gradient(145deg,rgba(168,218,220,0.14),transparent_34%),radial-gradient(circle_at_top_right,rgba(255,193,204,0.16),transparent_22%),linear-gradient(135deg,#3e3e3e_0%,#262626_45%,#1d1d1d_100%)]" />
+          <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:25%_25%]" />
+
+          <Section className="relative flex min-h-[100svh] max-w-[1440px] flex-col justify-between px-0 md:px-8 lg:px-10 xl:px-16">
+            <div className="grid min-h-[100svh] gap-0 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)]">
+              <div className="relative order-2 flex flex-col justify-end border-t border-border p-6 pb-[calc(7rem+env(safe-area-inset-bottom))] md:p-8 md:pb-32 lg:order-1 lg:border-r lg:border-t-0 lg:p-10 lg:pb-14">
+                <div className="mb-6 flex flex-wrap gap-3">
+                  {heroBadges.map((badge) => (
+                    <span
+                      key={badge}
+                      className="border border-border bg-black/20 px-3 py-2 text-[11px] uppercase tracking-[0.22em] text-accent-cyan"
+                    >
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+
+                <p className="mb-3 text-xs uppercase tracking-[0.28em] text-accent-pink">
+                  Software Engineer
+                </p>
+                <h1 className="max-w-xl font-display text-[clamp(2.7rem,10vw,6.8rem)] font-bold leading-[0.88] tracking-[-0.05em]">
+                  Md. Musfique Billah
+                </h1>
+                <p className="mt-4 max-w-lg text-sm leading-7 text-muted md:text-base">
+                  Musfique. Also known as mush, profGajor, and gajor. Building digital experiences where engineering, visual language, motion, and systems thinking work together.
+                </p>
+                <p className="mt-6 max-w-xl font-display text-[clamp(1.15rem,3vw,2.1rem)] font-medium leading-tight text-foreground">
+                  Known for{" "}
+                  <KeywordStack words={keywords} />
+                </p>
+
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <a
+                    href="#links"
+                    className="border border-button bg-button px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#1d1d1d]"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href="mailto:hello@example.com"
+                    className="border border-border bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-foreground"
+                  >
+                    Gmail
+                  </a>
+                </div>
+              </div>
+
+              <div className="relative order-1 flex min-h-[52svh] items-end justify-end p-0 lg:order-2 lg:min-h-full">
+                <div
+                  data-gsap="parallax"
+                  className="relative h-full min-h-[52svh] w-full border-b border-border lg:border-b-0"
+                >
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(168,218,220,0.16),transparent_26%),linear-gradient(180deg,rgba(255,255,255,0.04),rgba(0,0,0,0.18)),linear-gradient(140deg,#585858_0%,#323232_40%,#1e1e1e_100%)]" />
+                  <div className="absolute inset-0 opacity-18 [background-image:linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:33.33%_33.33%]" />
+                  <div className="absolute left-4 top-4 border border-border bg-black/25 px-4 py-3 text-xs uppercase tracking-[0.28em] text-foreground md:left-8 md:top-8">
+                    Identity / Engineer / Designer
+                  </div>
+                  <div className="absolute right-4 top-4 border border-border bg-accent-cyan/10 px-4 py-3 text-xs uppercase tracking-[0.24em] text-accent-cyan md:right-8 md:top-8">
+                    Musfique
+                  </div>
+                  <div className="absolute bottom-4 left-4 grid w-[calc(100%-2rem)] grid-cols-2 gap-3 md:bottom-8 md:left-8 md:w-auto">
+                    {["mush", "profGajor", "gajor", "Surname"].map((label) => (
+                      <div
+                        key={label}
+                        className="border border-border bg-black/25 px-4 py-4 text-xs uppercase tracking-[0.24em] text-accent-pink"
+                      >
+                        {label}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Section>
+        </section>
+
+        <Section id="works" className="mb-12 mt-12 lg:mb-20 lg:mt-20">
+          <div className="mb-8 max-w-3xl" data-gsap="panel">
+            <p className="mb-3 text-xs uppercase tracking-[0.28em] text-accent-cyan">
+              Selected work
+            </p>
+            <h2 className="font-display text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[0.92] tracking-[-0.04em]">
+              Square cards, strong tags, and a layout that can grow into real case studies.
+            </h2>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {featuredWorks.map((work) => (
+              <article
+                key={work.title}
+                data-gsap="panel"
+                className="border border-border bg-surface p-5 md:p-6"
+              >
+                <div className="mb-5 aspect-square border border-border bg-[linear-gradient(135deg,rgba(168,218,220,0.12),transparent_45%),linear-gradient(180deg,#3a3a3a_0%,#2f2f2f_100%)] p-4">
+                  <div className="grid h-full grid-cols-2 gap-3">
+                    <div className="border border-border bg-black/15" />
+                    <div className="border border-border bg-accent-pink/10" />
+                    <div className="border border-border bg-accent-cyan/10" />
+                    <div className="border border-border bg-black/20" />
+                  </div>
+                </div>
+                <div className="mb-4 flex flex-wrap gap-2">
+                  {work.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="border border-border px-2.5 py-1 text-[11px] uppercase tracking-[0.2em] text-muted"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="font-display text-[1.6rem] font-semibold tracking-[-0.03em]">
+                  {work.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-muted">{work.note}</p>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="profile" className="mb-12 lg:mb-20">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,26rem)]">
+            <div className="grid gap-4">
+              <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+                <p className="mb-3 text-xs uppercase tracking-[0.28em] text-accent-pink">
+                  Short bio
+                </p>
+                <p className="max-w-3xl text-base leading-8 text-foreground md:text-lg">
+                  Software engineer with a design-forward approach to systems, interfaces, motion, and digital storytelling. Comfortable moving between code, visual direction, workflow planning, and product execution.
+                </p>
+              </article>
+
+              <div className="grid gap-4 md:grid-cols-3">
+                {experienceCards.map((item) => (
+                  <article key={item} data-gsap="panel" className="border border-border bg-surface p-5">
+                    <p className="text-sm leading-7 text-muted">{item}</p>
+                  </article>
+                ))}
+              </div>
+
+              <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+                <p className="mb-4 text-xs uppercase tracking-[0.28em] text-accent-cyan">
+                  Known for
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  {knownFor.map((item) => (
+                    <span
+                      key={item}
+                      className="border border-border bg-black/15 px-3 py-2 text-sm text-foreground"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </div>
+
+            <div data-gsap="panel" className="grid gap-4">
+              <ProfileScene />
+              <article className="border border-border bg-surface p-5">
+                <p className="mb-3 text-xs uppercase tracking-[0.28em] text-accent-pink">
+                  Pronunciation
+                </p>
+                <p className="text-base leading-7 text-muted">
+                  Surname: Musfique (Mu- ush - fiq(k))
+                </p>
+              </article>
+            </div>
+          </div>
+        </Section>
+
+        <Section id="studies" className="mb-12 lg:mb-20">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+              <p className="mb-3 text-xs uppercase tracking-[0.28em] text-accent-cyan">
+                Professional background
+              </p>
+              <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[0.94] tracking-[-0.04em]">
+                Work experiences, consulting direction, and delivery thinking can live here next.
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-muted md:text-base">
+                The current structure is ready for real experience timelines, role descriptions, client outcomes, and references without reworking the layout system.
+              </p>
+            </article>
+
+            <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+              <p className="mb-4 text-xs uppercase tracking-[0.28em] text-accent-pink">
+                Hobbies & interests
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {interests.map((item) => (
+                  <span key={item} className="border border-border px-3 py-2 text-sm text-muted">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          </div>
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]">
+            <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+              <p className="mb-4 text-xs uppercase tracking-[0.28em] text-accent-cyan">
+                Case studies
+              </p>
+              <div className="grid gap-4 md:grid-cols-3">
+                {featuredWorks.map((study) => (
+                  <div key={study.title} className="border border-border p-4">
+                    <h3 className="font-display text-2xl font-semibold tracking-[-0.03em]">
+                      {study.title}
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {study.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="border border-border px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-muted"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </article>
+
+            <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+              <p className="mb-4 text-xs uppercase tracking-[0.28em] text-accent-pink">
+                References
+              </p>
+              <div className="space-y-4 text-sm leading-7 text-muted">
+                {references.map((item) => (
+                  <p key={item}>{item}</p>
+                ))}
+              </div>
+            </article>
+          </div>
+        </Section>
+
+        <Section id="links" className="mb-12 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:mb-20 lg:pb-20">
+          <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.7fr)]">
+              <div>
+                <p className="mb-3 text-xs uppercase tracking-[0.28em] text-accent-cyan">
+                  Links
+                </p>
+                <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[0.94] tracking-[-0.04em]">
+                  Social presence, outreach, and CTA space are already mapped.
+                </h2>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {socialLinks.map((item) => (
+                    <a
+                      key={item}
+                      href="#"
+                      className="border border-border px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+                    >
+                      {item}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid gap-4">
+                <a
+                  href="#"
+                  className="border border-button bg-button px-5 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#1d1d1d]"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href="mailto:hello@example.com"
+                  className="border border-border px-5 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-foreground"
+                >
+                  Gmail
+                </a>
+              </div>
+            </div>
+          </article>
+        </Section>
+
+        <nav className="fixed right-3 bottom-3 left-3 z-50 border border-border bg-surface px-3 py-3 backdrop-blur lg:hidden">
+          <div className="grid grid-cols-5 gap-2 text-center text-[10px] uppercase tracking-[0.2em] text-muted">
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href} className="border border-transparent px-1 py-2">
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
       </main>
-    </div>
+    </PortfolioShell>
   );
 }

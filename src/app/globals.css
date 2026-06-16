@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #2c2c2c;
+  --foreground: #e4e4e4;
+  --muted: #bcbcbc;
+  --surface: #343434;
+  --surface-strong: #3a3a3a;
+  --border: rgba(228, 228, 228, 0.12);
+  --accent-cyan: #a8dadc;
+  --accent-pink: #ffc1cc;
+  --button: #b39cd0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-border: var(--border);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-pink: var(--accent-pink);
+  --color-button: var(--button);
+  --font-sans:
+    "Be Vietnam Pro", "Aptos", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", "Consolas", monospace;
+  --font-display:
+    "Supreme", "Be Vietnam Pro", "Aptos", "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(168, 218, 220, 0.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 193, 204, 0.08), transparent 22%),
+    linear-gradient(180deg, #2c2c2c 0%, #272727 100%);
+  font-family: var(--font-sans);
+}
+
+body::selection {
+  background: rgba(179, 156, 208, 0.32);
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.square-frame {
+  border-radius: 0;
 }
