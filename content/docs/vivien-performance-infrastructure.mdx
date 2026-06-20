@@ -1,0 +1,81 @@
+---
+title: Vivien Performance and Infrastructure
+description: Performance-aware storefront decisions, image pipeline, caching strategy, and deployment infrastructure for Vivien Lifestyle.
+category: Vivien Proof
+order: 12
+tags:
+  - vivien
+  - performance
+  - infrastructure
+updatedAt: 2026-06-18
+---
+
+# Vivien Performance and Infrastructure
+
+> This document is for the parts of the story that need technical credibility
+> without overclaiming.
+
+<Callout title="Framing Rule" tone="accent">
+  Speak in architectural facts, not vanity metrics. This file should make the
+  project feel production-minded without pretending to have measurements that do
+  not exist yet.
+</Callout>
+
+## At a glance
+
+| Theme | Proof direction |
+| --- | --- |
+| Caching | deliberate freshness and revalidation strategy |
+| Media | responsive variants, processed assets, durable storage |
+| Rendering | considered loading behavior and device-specific composition |
+| Deployment | VPS, PM2, Nginx, production responsibility |
+
+## Storefront performance strategy
+
+The case study can safely claim:
+
+- deliberate caching and revalidation
+- responsive image processing and asset strategy
+- considered loading behavior
+- device-specific composition
+
+### What this section should sound like
+
+Performance here is part of product quality, not only engineering neatness.
+
+<Callout title="Safe Language" tone="info">
+  The strongest honest phrasing is: "The build reflects performance-aware
+  architectural decisions intended to improve browsing fluidity and delivery
+  reliability."
+</Callout>
+
+## Infrastructure proof
+
+The deployment narrative should show:
+
+- VPS ownership
+- PM2 process supervision
+- Nginx reverse proxy configuration
+- production rather than demo hosting
+
+### Why this matters
+
+This is one of the clearest signals that the work crossed the line from design
+exercise to live-system responsibility.
+
+## Media guidance
+
+| Placeholder | Best use |
+| --- | --- |
+| `VIV-06` | Performance proof surface |
+| infrastructure diagram | runtime and environment overview |
+
+## Important note
+
+Performance language should stay specific to architectural decisions unless measured metrics are available.
+
+<Callout title="Do Not Overclaim" tone="soft">
+  Avoid wording like "extremely fast" or "proven superior." Keep the emphasis on
+  what was designed into the system: caching, responsive media, controlled
+  delivery, and operational deployment maturity.
+</Callout>

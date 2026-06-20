@@ -1,0 +1,283 @@
+# Performance and Infrastructure
+
+## Why This Section Matters
+
+For a project like this, design alone is not enough.
+
+A premium commerce experience has to feel:
+
+- fast
+- stable
+- responsive
+- operationally reliable
+
+That is especially important for a mobile-first audience and for a brand that depends on emotional momentum during browsing. If the website feels slow, heavy, or unstable, the entire premium impression breaks.
+
+So performance in this project was not treated as a technical afterthought. It was treated as part of product quality.
+
+## Performance Philosophy
+
+The goal was not simply to make pages render.
+
+The goal was to make the storefront feel light, smooth, and reliable while still carrying a strong visual atmosphere.
+
+That required balancing two forces:
+
+- rich visual presentation
+- disciplined technical delivery
+
+This was especially important because the brand direction included:
+
+- gradients
+- cinematic overlays
+- glow effects
+- motion
+- layered UI surfaces
+- image-heavy commerce presentation
+
+Without performance discipline, those choices could easily turn into a slow and bloated experience.
+
+## Storefront Performance Strategy
+
+The storefront uses a number of architectural decisions that support speed and responsiveness.
+
+### 1. Cached Storefront Data
+
+The storefront product and ad layers are not refetched blindly on every request.
+
+Instead, the system uses cached data access with `unstable_cache` for:
+
+- storefront product lists
+- product detail data
+- desktop gallery product selections
+- placement ads
+- gallery ads
+
+This matters because it reduces unnecessary database pressure while still allowing the storefront to stay fresh.
+
+The refresh logic is also controlled. When products or ads are updated through admin routes, the code explicitly revalidates the related tags and paths. That means the site does not stay stale forever, but it also does not rebuild everything unnecessarily.
+
+This is a strong example of practical optimization:
+
+> freshness where needed, caching where possible
+
+### 2. Responsive Media Delivery
+
+Media performance is a major part of commerce performance.
+
+This system does not depend on a single oversized product image for every device. Instead, uploaded media is processed into multiple image widths and served through a responsive strategy.
+
+The project currently generates image variants at:
+
+- `400`
+- `900`
+- `1600`
+
+Those variants are then used to build responsive image sources for different browsing contexts.
+
+This matters because:
+
+- smaller devices do not need desktop-sized images
+- product browsing becomes lighter
+- visual quality can remain high without forcing maximum asset weight everywhere
+
+### 3. Processed Media Pipeline
+
+The media system does more than store uploaded files.
+
+It processes originals with `sharp`, creates optimized `webp` variants, stores them in object storage, and serves them back through structured URLs.
+
+This is important because:
+
+- it improves media delivery efficiency
+- it allows consistent image versioning
+- it reduces the risk of unmanaged asset sprawl
+- it supports a more scalable long-term content workflow
+
+The system also applies long-lived immutable cache headers for processed assets, which is a strong production decision for stable image delivery.
+
+### 4. Incremental Browsing and Scroll Efficiency
+
+The shop page is not designed as one massive, overloaded render surface.
+
+It uses:
+
+- filtered result logic
+- incremental visible-item loading
+- `IntersectionObserver` for load-more behavior
+- state-aware sticky controls
+
+This keeps product browsing more fluid, especially as the catalog grows.
+
+The result is that the user can continue exploring without the experience feeling overloaded all at once.
+
+### 5. Mobile and Desktop Are Tuned Separately
+
+One of the strongest performance-aware design decisions in the project is that mobile and desktop are not treated as the same layout with superficial resizing.
+
+Instead, the system uses different composition strategies for different contexts.
+
+That matters because it avoids forcing every device to carry the exact same interaction burden, visual density, and navigation structure.
+
+This is both a UX win and a performance-minded design decision.
+
+## Motion Without Excess
+
+The project uses motion intentionally, but with restraint.
+
+This matters because motion can easily destroy performance if it is applied carelessly.
+
+In this system, motion is focused on:
+
+- progressive reveals
+- small hover/tap responses
+- ambient atmosphere
+- scroll continuity
+- controlled UI transitions
+
+The objective was not maximum animation.
+
+The objective was:
+
+- preserve calmness
+- improve flow
+- support attention
+- avoid visual deadness
+
+That is an important product decision because it shows that performance is not only about milliseconds. It is also about perceived smoothness.
+
+## Infrastructure Story
+
+This project also carries an important infrastructure narrative:
+
+it was not only coded, it was prepared to live.
+
+The deployment story matters because many portfolio projects stop before real production responsibility begins. This one did not.
+
+### 1. VPS-Based Production Mindset
+
+The project was deployed onto a Linux VPS environment rather than being treated only as a local or demo app.
+
+That matters because a VPS environment introduces real operational concerns such as:
+
+- process management
+- reverse proxy handling
+- server-level reliability
+- environment variable discipline
+- deployment sequencing
+
+This is valuable case-study material because it proves a broader type of ownership.
+
+### 2. PM2 for Process Management
+
+PM2 is part of the production story because it gives the Node application a more controlled runtime environment.
+
+That supports:
+
+- application restarts
+- process supervision
+- safer operational management after deployment
+
+This is one of the signals that the build was treated like a live service, not just a code artifact.
+
+### 3. Nginx as the Front-Facing Layer
+
+Nginx is part of the system narrative because it represents an additional layer of delivery maturity.
+
+In this type of setup, Nginx helps with:
+
+- reverse proxying
+- request routing
+- production web serving discipline
+
+For the case study, this matters less as a DevOps checklist item and more as evidence that the project crossed the line from development into operational delivery.
+
+### 4. Database Evolution
+
+Another important part of the infrastructure story is that the data layer was not static from day one.
+
+The project was tested first through a Supabase-oriented path and then shifted into a PostgreSQL setup that better supported the final architecture direction.
+
+That is valuable because it shows adaptive engineering judgment.
+
+Not every early choice has to remain the final choice. What matters is selecting the right level of control and structure as the product becomes more serious.
+
+### 5. Prisma as the Data Operating Layer
+
+Prisma played an important role in keeping the system maintainable as complexity increased.
+
+The project includes:
+
+- product and variant modeling
+- customer and address modeling
+- order and payment records
+- custom-order configuration
+- admin sessions
+- media entities and variants
+- ad entities and placement structures
+
+This is relevant to performance and infrastructure because clean relational structure reduces chaos as features grow. Good performance is easier to preserve when data relationships are designed intentionally.
+
+## Reliability and Operational Continuity
+
+A serious digital product is not only about how it looks during the first click. It is about whether it continues to behave predictably while the business uses it.
+
+This project already includes several features that support operational continuity:
+
+- protected admin sessions
+- structured order states
+- stock updates during order creation
+- push notifications for new orders
+- media versioning and managed deletion
+- explicit cache revalidation after admin-side changes
+
+Those choices make the platform more trustworthy as a working business tool.
+
+## What Can Be Claimed Right Now
+
+This section should be phrased honestly.
+
+Strong claims available now:
+
+- the project was built with performance-aware architecture
+- the media pipeline was optimized for responsive delivery and long-term maintainability
+- storefront data access uses caching and controlled revalidation
+- the deployment story includes real production responsibility through Linux VPS, PM2, and Nginx
+- the system reflects infrastructure thinking, not just interface thinking
+
+Careful claims only:
+
+- the project likely delivers a smoother and lighter experience than many generic template builds
+- the architecture is well-positioned for strong mobile performance
+
+These are reasonable, but ideally should later be supported by measured benchmarks.
+
+## What Would Strengthen This Section Further
+
+To make the performance story even more powerful, the next step would be gathering proof such as:
+
+- Lighthouse reports
+- Core Web Vitals data
+- mobile network performance tests
+- asset size comparisons before and after media processing
+- build-level route and bundle observations
+
+That would allow this section to move from:
+
+- performance-aware engineering narrative
+
+to:
+
+- performance-backed engineering narrative
+
+## Strategic Final Position
+
+The strongest way to present this section is:
+
+> This product was not only designed to look premium. It was engineered to behave like a serious live system, with performance-aware storefront architecture, structured media delivery, controlled data freshness, and production deployment responsibility.
+
+That is a much stronger claim than simply saying:
+
+> I made a fast website.
+
+Because it shows depth of thinking, not just outcome language.

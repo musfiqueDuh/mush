@@ -1,0 +1,142 @@
+# Creative Direction, Order Intelligence, and Admin Control
+
+## Creative Direction
+
+One of the most important decisions in this project was refusing to treat the website like a generic e-commerce template.
+
+This brand sells candles. Candles are not only products. They are mood objects. They represent warmth, calmness, softness, intimacy, gifting, ritual, and atmosphere. Because of that, the interface itself needed to feel emotionally aligned with the product.
+
+That is why the final visual direction moved toward a warm burgundy and amber world instead of a cold or neutral commerce look. Across the storefront, I used dark wine tones, rose highlights, soft glow layers, radial light blooms, glass-like surfaces, and warm gradients to simulate a candle-lit environment rather than a flat page. The goal was not decoration for its own sake. The goal was to make the user feel the product before buying it.
+
+This direction is visible in the layered visual treatment of the hero section, where warm photography is combined with dark gradient overlays and candle-like glow behavior to create an immediate sense of premium coziness. It also appears in the shop experience, where glowing radial backgrounds, softened borders, translucent panels, and a carefully controlled palette create a browsing space that feels immersive instead of transactional.
+
+The typography direction supports the same idea. The brand-facing side uses a more expressive, elegant voice while keeping the actual commerce actions clear and readable. This balance was important because the website needed to feel luxurious without becoming difficult to use.
+
+The most important thing about the design system is that it was not chosen randomly. It was a business decision. The emotional tone of the interface had to support trust, giftability, and desire.
+
+## Motion and Scroll Behavior
+
+I also treated motion as part of the storytelling layer, not as an afterthought.
+
+The storefront uses staggered section reveals, moving promotional marquees, hover transitions, sticky filter behavior, animated ambient glow, and deliberate UI state changes to keep the experience alive while preserving calmness. The key challenge was balance. Too little motion would make the site feel static. Too much motion would make it feel noisy and damage trust.
+
+So the motion system was built to guide attention, increase scroll continuity, and make browsing feel fluid:
+
+- homepage sections reveal progressively instead of appearing as one heavy block
+- shop interactions shrink and adapt when scrolling to preserve focus
+- hover and tap responses create tactility without overstimulation
+- mobile and desktop behaviors are tuned differently rather than sharing one rigid layout
+
+This matters from a business perspective because motion can increase dwell time only when it supports clarity. In this case, motion was used to encourage exploration, help users keep moving through the catalog, and preserve a premium sensory atmosphere that matched the candle brand.
+
+The design goal was simple:
+
+> Let the user feel like they are moving through a soft, living space, not a rigid product spreadsheet.
+
+## Order Intelligence
+
+The project was not only about making people browse products beautifully. It was also about fixing a real business workflow problem.
+
+The owner was handling too much repetitive order communication manually. Customers were repeatedly asking similar questions, requesting similar customization details, and creating a high-friction order process that consumed the owner’s production time.
+
+I treated that as a product design problem.
+
+Instead of forcing every custom request into chat messages, I began structuring the order experience so the website could collect meaningful decision data directly from the customer. The custom order flow was designed as a guided sequence where users can specify scent, container type, hue, size, inspiration reference, and written instructions. That changes custom ordering from an unstructured conversation into a structured input system.
+
+This matters because it improves both sides:
+
+- the customer gets a clearer and more premium ordering experience
+- the business owner receives cleaner, more usable order information
+
+The checkout system extends that structure further. It validates payment rules, preserves custom notes and reference imagery, connects order items to products or variants correctly, writes payment status, creates lifecycle timeline events, and updates stock. In other words, the order is not just submitted. It is translated into an operational record the business can actually act on.
+
+That is a major part of the value of this build:
+
+> I did not only design a checkout. I designed a way to reduce repetitive human workload through product structure.
+
+## One Order Lifecycle
+
+One of the best ways to explain the maturity of this project is to describe a single order lifecycle.
+
+The flow works like this:
+
+1. A user discovers a product through a branded storefront experience shaped by search, filters, product storytelling, and promotional placements.
+2. The user either buys a standard product or enters a more guided custom order path.
+3. At checkout, the system validates the order against business rules such as payment method requirements, transaction data, product availability, and variant integrity.
+4. The order is written into relational records covering customer, address, order items, payment state, custom configuration, and timeline events.
+5. Stock is reduced in the correct place, whether that means the product level or the variant level.
+6. The admin receives a notification and can continue the workflow from a protected operations interface.
+
+That means the product is not only optimized for customer conversion. It is optimized for business continuity after the purchase.
+
+## Admin Control Layer
+
+The admin side is one of the clearest demonstrations of depth in this codebase.
+
+This is not a shallow dashboard where an operator can only upload a name, price, and image. The product editor was designed as a high-control system where each product can be shaped operationally, commercially, and visually before it ever reaches the storefront.
+
+The admin can control:
+
+- whether a product is single-mode or variant-based
+- size-driven variant rows with their own SKU, stock, weight, price, and discount values
+- fragrance and color catalogs
+- whether customization is enabled at all
+- whether customization applies to fragrance, color, or both
+- whether the product supports a buy-by-photo experience
+- whether bulk-order messaging should appear
+- whether the product should be positioned for fairs or mela-only selling
+- what media belongs to the product
+- which image should act as the featured storefront image
+- how the product is categorized through tags, labels, collections, and highlights
+
+This is important for the case study because it shows that the admin is not only controlling content. The admin is controlling behavior.
+
+That distinction matters.
+
+For example:
+
+- a merchandising highlight changes how a product is surfaced in the storefront
+- tags influence search discovery and contextual browse behavior
+- variant rows define the actual sellable units
+- fair-only or special-selling-channel states change how the storefront should behave
+- media selection changes product perception and click-through quality
+
+So the backend is not just an editing panel. It is a command center for how the storefront operates.
+
+## Storefront Governance
+
+Another strength of the system is that the storefront is not manually hardcoded page by page. It is governed by structured data and controlled logic.
+
+Products are fetched, normalized, cached, and transformed before being shown to customers. Ad placements and gallery cards are also controlled from the backend, allowing the storefront to behave like a merchandised system instead of a static catalog.
+
+This gives the business a high level of control over:
+
+- what appears
+- where it appears
+- how it is prioritized
+- how it is discovered
+- how it is visually represented
+
+That means the storefront is not frozen after launch. It remains adjustable and strategically usable.
+
+## Why This Matters
+
+This section of the project reflects one of the main capabilities I want the case study to communicate:
+
+> I can design systems where aesthetics, business logic, user behavior, and operator control reinforce each other.
+
+The creative direction makes the product desirable.
+
+The motion system keeps the experience alive.
+
+The custom order flow reduces repetitive communication.
+
+The checkout logic converts requests into structured operational data.
+
+The admin tooling gives the owner meaningful control over how products behave and how the storefront evolves.
+
+That combination is the real strength of the build.
+
+It is not only beautiful.
+
+It is governable.

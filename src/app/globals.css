@@ -48,6 +48,10 @@ body::selection {
   background: rgba(179, 156, 208, 0.32);
 }
 
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -59,4 +63,21 @@ body::selection {
 
 .square-frame {
   border-radius: 0;
+}
+
+@keyframes stack-particle-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.12;
+  }
+
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1);
+    opacity: 0.48;
+  }
+
+  100% {
+    transform: translate3d(0, -34px, 0) scale(0.9);
+    opacity: 0.08;
+  }
 }

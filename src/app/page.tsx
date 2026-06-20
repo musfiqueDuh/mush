@@ -1,6 +1,25 @@
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import type { LucideIcon } from "lucide-react";
+import {
+  BadgeInfo,
+  Bookmark,
+  BriefcaseBusiness,
+  Camera,
+  Code2,
+  Flame,
+  Mail,
+  MessageCircleMore,
+  MessageSquareShare,
+  MonitorPlay,
+  Orbit,
+  Ghost,
+  SwatchBook,
+} from "lucide-react";
 import { KeywordStack } from "@/components/keyword-stack";
 import { PortfolioShell } from "@/components/portfolio-shell";
 import { ProfileScene } from "@/components/profile-scene";
+import { SectionNav } from "@/components/section-nav";
 import { Section } from "@/components/section";
 
 const navItems = [
@@ -39,17 +58,96 @@ const featuredWorks = [
   },
 ];
 
-const socialLinks = [
-  "LinkedIn",
-  "Facebook",
-  "Instagram",
-  "Snapchat",
-  "Pinterest",
-  "Behance",
-  "Dribbble",
-  "GitHub",
-  "IndieHackers",
-  "Reddit",
+type SocialLink = {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  color: string;
+  rgb: string;
+  note: string;
+};
+
+const socialLinks: SocialLink[] = [
+  {
+    label: "LinkedIn",
+    href: "#",
+    icon: BriefcaseBusiness,
+    color: "#0A66C2",
+    rgb: "10, 102, 194",
+    note: "Professional presence",
+  },
+  {
+    label: "Facebook",
+    href: "#",
+    icon: MessageSquareShare,
+    color: "#1877F2",
+    rgb: "24, 119, 242",
+    note: "Public updates",
+  },
+  {
+    label: "Instagram",
+    href: "#",
+    icon: Camera,
+    color: "#E1306C",
+    rgb: "225, 48, 108",
+    note: "Visual snapshots",
+  },
+  {
+    label: "Snapchat",
+    href: "#",
+    icon: Ghost,
+    color: "#FFFC00",
+    rgb: "255, 252, 0",
+    note: "Short-form moments",
+  },
+  {
+    label: "Pinterest",
+    href: "#",
+    icon: Bookmark,
+    color: "#E60023",
+    rgb: "230, 0, 35",
+    note: "Mood references",
+  },
+  {
+    label: "Behance",
+    href: "#",
+    icon: SwatchBook,
+    color: "#1769FF",
+    rgb: "23, 105, 255",
+    note: "Design case work",
+  },
+  {
+    label: "Dribbble",
+    href: "#",
+    icon: Orbit,
+    color: "#EA4C89",
+    rgb: "234, 76, 137",
+    note: "Shots and drafts",
+  },
+  {
+    label: "GitHub",
+    href: "#",
+    icon: Code2,
+    color: "#F5F5F5",
+    rgb: "245, 245, 245",
+    note: "Code and repos",
+  },
+  {
+    label: "IndieHackers",
+    href: "#",
+    icon: Flame,
+    color: "#FF6154",
+    rgb: "255, 97, 84",
+    note: "Build in public",
+  },
+  {
+    label: "Reddit",
+    href: "#",
+    icon: MessageCircleMore,
+    color: "#FF4500",
+    rgb: "255, 69, 0",
+    note: "Discussion threads",
+  },
 ];
 
 const knownFor = [
@@ -88,20 +186,7 @@ export default function Home() {
   return (
     <PortfolioShell>
       <main className="flex flex-1 flex-col text-foreground">
-        <nav className="fixed left-4 top-1/2 z-50 hidden -translate-y-1/2 lg:block">
-          <div className="flex flex-col gap-3 border border-border bg-surface px-3 py-4 backdrop-blur">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="writing-mode-vertical rotate-180 border border-transparent px-2 py-3 text-[11px] uppercase tracking-[0.24em] text-muted transition-colors hover:border-border hover:text-foreground"
-                style={{ writingMode: "vertical-rl" }}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </nav>
+        <SectionNav items={navItems} />
 
         <section
           id="identity"
@@ -141,16 +226,25 @@ export default function Home() {
                 <div className="mt-8 flex flex-wrap gap-4">
                   <a
                     href="#links"
-                    className="border border-button bg-button px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#1d1d1d]"
+                    className="inline-flex items-center gap-2 border border-button bg-button px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#1d1d1d]"
                   >
+                    <BriefcaseBusiness className="h-4 w-4" />
                     LinkedIn
                   </a>
                   <a
                     href="mailto:hello@example.com"
-                    className="border border-border bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-foreground"
+                    className="inline-flex items-center gap-2 border border-border bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-foreground"
                   >
+                    <Mail className="h-4 w-4" />
                     Gmail
                   </a>
+                  <Link
+                    href="/docs"
+                    className="inline-flex items-center gap-2 border border-border bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-accent-cyan"
+                  >
+                    <BadgeInfo className="h-4 w-4" />
+                    Docs
+                  </Link>
                 </div>
               </div>
 
@@ -247,7 +341,10 @@ export default function Home() {
                 ))}
               </div>
 
-              <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+              <article
+                data-gsap="panel"
+                className="border border-border bg-surface p-6 md:p-8"
+              >
                 <p className="mb-4 text-xs uppercase tracking-[0.28em] text-accent-cyan">
                   Known for
                 </p>
@@ -280,7 +377,10 @@ export default function Home() {
 
         <Section id="studies" className="mb-12 lg:mb-20">
           <div className="grid gap-4 lg:grid-cols-2">
-            <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+            <article
+              data-gsap="panel"
+              className="border border-border bg-surface p-6 md:p-8"
+            >
               <p className="mb-3 text-xs uppercase tracking-[0.28em] text-accent-cyan">
                 Professional background
               </p>
@@ -292,7 +392,10 @@ export default function Home() {
               </p>
             </article>
 
-            <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+            <article
+              data-gsap="panel"
+              className="border border-border bg-surface p-6 md:p-8"
+            >
               <p className="mb-4 text-xs uppercase tracking-[0.28em] text-accent-pink">
                 Hobbies & interests
               </p>
@@ -307,7 +410,10 @@ export default function Home() {
           </div>
 
           <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]">
-            <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+            <article
+              data-gsap="panel"
+              className="border border-border bg-surface p-6 md:p-8"
+            >
               <p className="mb-4 text-xs uppercase tracking-[0.28em] text-accent-cyan">
                 Case studies
               </p>
@@ -332,7 +438,10 @@ export default function Home() {
               </div>
             </article>
 
-            <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+            <article
+              data-gsap="panel"
+              className="border border-border bg-surface p-6 md:p-8"
+            >
               <p className="mb-4 text-xs uppercase tracking-[0.28em] text-accent-pink">
                 References
               </p>
@@ -346,7 +455,10 @@ export default function Home() {
         </Section>
 
         <Section id="links" className="mb-12 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:mb-20 lg:pb-20">
-          <article data-gsap="panel" className="border border-border bg-surface p-6 md:p-8">
+          <article
+            data-gsap="panel"
+            className="border border-border bg-surface p-6 md:p-8"
+          >
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.7fr)]">
               <div>
                 <p className="mb-3 text-xs uppercase tracking-[0.28em] text-accent-cyan">
@@ -355,46 +467,94 @@ export default function Home() {
                 <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[0.94] tracking-[-0.04em]">
                   Social presence, outreach, and CTA space are already mapped.
                 </h2>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  {socialLinks.map((item) => (
-                    <a
-                      key={item}
-                      href="#"
-                      className="border border-border px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
-                    >
-                      {item}
-                    </a>
-                  ))}
+                <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {socialLinks.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        data-mobile-brand-pop="true"
+                        className="group border border-border bg-black/10 px-4 py-4 text-sm text-muted transition-[border-color,background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-black/18"
+                        style={
+                          {
+                            "--brand-color": item.color,
+                            "--brand-rgb": item.rgb,
+                          } as CSSProperties
+                        }
+                      >
+                        <div className="flex items-start gap-3">
+                          <span
+                            data-brand-icon
+                            className="mt-0.5 text-muted transition-colors duration-300 group-hover:text-[var(--brand-color)]"
+                          >
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <span className="min-w-0">
+                            <span
+                              data-brand-title
+                              className="block font-medium text-foreground transition-colors duration-300 group-hover:text-[var(--brand-color)]"
+                            >
+                              {item.label}
+                            </span>
+                            <span className="mt-1 block text-xs uppercase tracking-[0.18em] text-muted">
+                              {item.note}
+                            </span>
+                          </span>
+                        </div>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
 
               <div className="grid gap-4">
                 <a
                   href="#"
-                  className="border border-button bg-button px-5 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#1d1d1d]"
+                  data-mobile-brand-pop="true"
+                  className="inline-flex items-center justify-center gap-2 border border-button bg-button px-5 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#1d1d1d]"
+                  style={
+                    {
+                      "--brand-color": "#0A66C2",
+                      "--brand-rgb": "10, 102, 194",
+                    } as CSSProperties
+                  }
                 >
-                  LinkedIn
+                  <BriefcaseBusiness data-brand-icon className="h-4 w-4" />
+                  <span data-brand-title>LinkedIn</span>
                 </a>
                 <a
                   href="mailto:hello@example.com"
-                  className="border border-border px-5 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-foreground"
+                  data-mobile-brand-pop="true"
+                  className="inline-flex items-center justify-center gap-2 border border-border px-5 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-foreground"
+                  style={
+                    {
+                      "--brand-color": "#FFC1CC",
+                      "--brand-rgb": "255, 193, 204",
+                    } as CSSProperties
+                  }
                 >
-                  Gmail
+                  <Mail data-brand-icon className="h-4 w-4" />
+                  <span data-brand-title>Gmail</span>
                 </a>
+                <Link
+                  href="/docs"
+                  data-mobile-brand-pop="true"
+                  className="inline-flex items-center justify-center gap-2 border border-border px-5 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-accent-cyan"
+                  style={
+                    {
+                      "--brand-color": "#A8DADC",
+                      "--brand-rgb": "168, 218, 220",
+                    } as CSSProperties
+                  }
+                >
+                  <MonitorPlay data-brand-icon className="h-4 w-4" />
+                  <span data-brand-title>Documentation</span>
+                </Link>
               </div>
             </div>
           </article>
         </Section>
-
-        <nav className="fixed right-3 bottom-3 left-3 z-50 border border-border bg-surface px-3 py-3 backdrop-blur lg:hidden">
-          <div className="grid grid-cols-5 gap-2 text-center text-[10px] uppercase tracking-[0.2em] text-muted">
-            {navItems.map((item) => (
-              <a key={item.href} href={item.href} className="border border-transparent px-1 py-2">
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </nav>
       </main>
     </PortfolioShell>
   );

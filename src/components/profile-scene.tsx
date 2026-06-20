@@ -13,6 +13,11 @@ function smoothNoise(x: number, y: number, z: number, t: number): number {
   );
 }
 
+function seededValue(seed: number) {
+  const x = Math.sin(seed * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 function LiquidOrb() {
   const meshRef = useRef<THREE.Mesh>(null);
   const materialRef = useRef<THREE.MeshStandardMaterial>(null);
@@ -109,20 +114,18 @@ function WireOrb() {
 function Particles() {
   const pointsRef = useRef<THREE.Points>(null);
 
-  const { positions, randoms } = useMemo(() => {
+  const positions = useMemo(() => {
     const count = 180;
     const positions = new Float32Array(count * 3);
-    const randoms = new Float32Array(count);
     for (let i = 0; i < count; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 2.1 + Math.random() * 0.9;
+      const theta = seededValue(i + 1) * Math.PI * 2;
+      const phi = Math.acos(2 * seededValue(i + 101) - 1);
+      const r = 2.1 + seededValue(i + 1001) * 0.9;
       positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       positions[i * 3 + 2] = r * Math.cos(phi);
-      randoms[i] = Math.random();
     }
-    return { positions, randoms };
+    return positions;
   }, []);
 
   useFrame((state) => {

@@ -24,6 +24,7 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
 
   useEffect(() => {
     const root = rootRef.current;
+    const mm = gsap.matchMedia();
 
     if (!root) {
       return;
@@ -59,9 +60,80 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
           },
         });
       });
+
+      mm.add("(max-width: 1023px)", () => {
+        gsap.utils
+          .toArray<HTMLElement>("[data-mobile-brand-pop]")
+          .forEach((item) => {
+            const brandColor =
+              item.style.getPropertyValue("--brand-color").trim() || "#A8DADC";
+            const brandRgb =
+              item.style.getPropertyValue("--brand-rgb").trim() || "168, 218, 220";
+            const icon = item.querySelector<HTMLElement>("[data-brand-icon]");
+            const title = item.querySelector<HTMLElement>("[data-brand-title]");
+
+            gsap.fromTo(
+              item,
+              {
+                backgroundColor: "rgba(0, 0, 0, 0.1)",
+                borderColor: "rgba(228, 228, 228, 0.12)",
+                boxShadow: "0 0 0 rgba(0, 0, 0, 0)",
+              },
+              {
+                backgroundColor: `rgba(${brandRgb}, 0.14)`,
+                borderColor: `rgba(${brandRgb}, 0.45)`,
+                boxShadow: `0 18px 40px rgba(${brandRgb}, 0.14)`,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: item,
+                  start: "top 88%",
+                  end: "bottom 18%",
+                  scrub: true,
+                },
+              },
+            );
+
+            if (icon) {
+              gsap.fromTo(
+                icon,
+                { color: "rgba(188, 188, 188, 1)" },
+                {
+                  color: brandColor,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: item,
+                    start: "top 88%",
+                    end: "bottom 18%",
+                    scrub: true,
+                  },
+                },
+              );
+            }
+
+            if (title) {
+              gsap.fromTo(
+                title,
+                { color: "rgba(228, 228, 228, 1)" },
+                {
+                  color: brandColor,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: item,
+                    start: "top 88%",
+                    end: "bottom 18%",
+                    scrub: true,
+                  },
+                },
+              );
+            }
+          });
+      });
     }, root);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   return (

@@ -1,0 +1,52 @@
+---
+title: Media Guide
+description: Examples of images, embeds, tables, and custom content inside MDX.
+category: Content
+order: 2
+tags:
+  - video
+  - image
+  - embed
+updatedAt: 2026-06-18
+---
+
+# Media Guide
+
+This document shows the richer content types we can support inside the documentation experience.
+
+## Images
+
+Images can be loaded from the local `public/` folder:
+
+![Visual layout study](/docs/abstract-doc.svg)
+
+## Video embeds
+
+For remote video, we can use a custom component:
+
+<YouTubeEmbed id="dQw4w9WgXcQ" title="Example video embed" />
+
+## Tables
+
+| Type | Supported | Notes |
+| --- | --- | --- |
+| Links | Yes | Internal and external |
+| Images | Yes | Local assets from `public/` |
+| Video | Yes | Embed component or local `<video>` |
+| Callouts | Yes | Custom MDX component |
+
+## Local video
+
+If you place a video in `public/docs/demo.mp4`, you can write:
+
+```mdx
+<video controls>
+  <source src="/docs/demo.mp4" type="video/mp4" />
+</video>
+```
+
+## Callouts
+
+<Callout title="Authoring tip" tone="info">
+  Use `##` headings to create major segments in the reader sidebar, and `###` for nested anchor points.
+</Callout>

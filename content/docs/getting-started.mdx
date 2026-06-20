@@ -1,0 +1,56 @@
+---
+title: Getting Started
+description: How the local MDX documentation folder is structured and rendered.
+category: Setup
+order: 1
+tags:
+  - mdx
+  - docs
+  - content
+updatedAt: 2026-06-18
+---
+
+# Getting Started
+
+Welcome to the MDX documentation area. This page is rendered from a local `.mdx` file inside `content/docs`.
+
+<Callout title="Why MDX?" tone="accent">
+  MDX lets us keep the comfort of Markdown while inserting custom React components like video embeds, callouts, and richer media blocks.
+</Callout>
+
+## Folder structure
+
+All docs live in `content/docs`. Each file becomes a route like `/docs/getting-started`.
+
+```txt
+content/
+  docs/
+    getting-started.mdx
+    media-guide.mdx
+```
+
+## Frontmatter
+
+Each document can define metadata at the top of the file:
+
+```yaml
+---
+title: Getting Started
+description: Introductory setup notes
+category: Setup
+order: 1
+tags:
+  - mdx
+  - docs
+---
+```
+
+### What happens next
+
+The app reads every MDX file, parses frontmatter, extracts heading segments, and builds the documentation index automatically.
+
+## Rich content
+
+You can add [internal links](/docs/media-guide), external links like [Next.js](https://nextjs.org), images, code blocks, and embeds.
+
+![Abstract documentation cover](/docs/abstract-doc.svg)
